@@ -1,5 +1,3 @@
-# spring-integration-leader-starter
-
 # Installation and Configuration
 Add the following module as a dependency:
 
