@@ -15,6 +15,8 @@ The `spring-integration-leader-starter` is only going to configure itself if one
 * Hazelcast
 * Lock-Registry
 
+> Info: If multiple of the mentioned providers are configured then the first one wins  (as ordered as in the list above)
+
 ### Zookeeper based Leader-Election
 Provide a `CuratorFramework` bean by using a spring-boot auto-configuration aware module such as the following:
 
@@ -37,7 +39,7 @@ public class MyZookeeperConfiguration {
 
 }
 ```
-_(`CuratorFrameworkFactoryBean `is part of the `spring-integration-zookeeper` module)_
+> `CuratorFrameworkFactoryBean `is part of the `spring-integration-zookeeper` module
 
 ### Hazelcast based Leader-Election
 Provide a `HazelcastInstance` by defining it manually or let the `HazelcastAutoConfiguration` from the `spring-boot-autoconfigure` module define it for you.
@@ -45,6 +47,8 @@ Provide a `HazelcastInstance` by defining it manually or let the `HazelcastAutoC
 
 ### Lock-Registry based Leader-Election
 Provide a `LockRegistryLeaderInitiator` 
+
+Example based on a `JdbcLockRegistry`
 
 ```java
 @Configuration
