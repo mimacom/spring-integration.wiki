@@ -77,3 +77,5 @@ spring-integration:
     endpoints: sample-polling-endpoint
 ```
 
+In the above example if we'd start multipe instances of the application only one - the leader - executes the `sampleIntegrationFlow` since it's endpoint's poller `sample-polling-endpoint` has been started once it received the Leader `OnGrantedEvent`.
+
