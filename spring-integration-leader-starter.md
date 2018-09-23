@@ -1,11 +1,17 @@
 # spring-integration-leader-starter
 
-1. [Installation](#Installation)
-2. [Usage](#Usage)
+# Installation and Configuration
+Add the following module as a dependency:
 
-# Installation
+```xml
+<dependency>
+   <groupId>com.mimacom.spring</groupId>
+   <artifactId>spring-integration-leader-starter</artifactId>
+   <version>xxx</version>
+</dependency>
+```
 
-## Zookeeper
+## Zookeeper based Leader-Election
 Use a spring-boot autoconfiguration aware module such as the following:
 
 ```xml
@@ -28,10 +34,10 @@ public class MyZookeeperConfiguration {
 }
 ```
 
-## Hazelcast
+## Hazelcast based Leader-Election
 TODO
 
-## Lock-Registry
+## Lock-Registry based Leader-Election
 TODO
 
 # Usage
