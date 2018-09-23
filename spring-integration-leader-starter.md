@@ -17,13 +17,24 @@ spring-integration-leader-starter` is only going to configure itself if one of t
 
 > Info: If multiple of the mentioned providers are configured then the first one wins  (as ordered as in the list above)
 
+
 ### Zookeeper based Leader-Election
+
+Add the following dependency to your project:
+
+```xml
+<dependency>
+    <groupId>org.springframework.integration</groupId>
+    <artifactId>spring-integration-zookeeper</artifactId>
+</dependency>
+```
+
 Provide a `CuratorFramework` bean by using a spring-boot auto-configuration aware module such as the following:
 
 ```xml
 <dependency>
-  <groupId>org.springframework.cloud</groupId>
-  <artifactId>spring-cloud-zookeeper-core</artifactId>
+    <groupId>org.springframework.cloud</groupId>
+    <artifactId>spring-cloud-zookeeper-core</artifactId>
 </dependency>
 ```
 ... or manually define the bean 
@@ -42,6 +53,17 @@ public class MyZookeeperConfiguration {
 > `CuratorFrameworkFactoryBean `is part of the `spring-integration-zookeeper` module
 
 ### Hazelcast based Leader-Election
+
+Add the following dependency to your project:
+
+```xml
+<dependency>
+    <groupId>org.springframework.integration</groupId>
+    <artifactId>spring-integration-hazelcast</artifactId>
+</dependency>
+```
+
+
 Provide a `HazelcastInstance` by defining it manually or let the `HazelcastAutoConfiguration` from the `spring-boot-autoconfigure` module define it for you.
 
 
