@@ -10,7 +10,7 @@ Add the following module as a dependency:
 ```
 
 ## Leader Election Provides
-The `spring-integration-leader-starter` is only going to configure itself if one of the following "leader-providers" is available and configured
+spring-integration-leader-starter` is only going to configure itself if one of the following technologies is available and configured
 * Zookeeper 
 * Hazelcast
 * Lock-Registry
