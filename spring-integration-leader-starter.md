@@ -1,12 +1,11 @@
 # spring-integration-leader-starter
 
-# Table of Contents
 1. [Installation](#Installation)
 2. [Usage](#Usage)
 
-## Installation
+# Installation
 
-### Zookeeper
+## Zookeeper
 Use a spring-boot autoconfiguration aware module such as the following:
 
 ```xml
@@ -29,15 +28,15 @@ public class MyZookeeperConfiguration {
 }
 ```
 
-### Hazelcast
+## Hazelcast
 TODO
 
-### Lock-Registry
+## Lock-Registry
 TODO
 
-## Usage
+# Usage
 
-#### Leader Aware Integration Endpoints 
+## Leader Aware Integration Endpoints 
 You can define that some of your integration endpoints become "leader-aware" by declaring their endpoint bean name in your spring configuration file.
 
 Example:
