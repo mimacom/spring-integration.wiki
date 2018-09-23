@@ -15,8 +15,7 @@ spring-integration-leader-starter` is only going to configure itself if one of t
 * Hazelcast
 * Lock-Registry
 
-> Info: If multiple of the mentioned providers are configured then the first one wins  (as ordered as in the list above)
-
+> Info: If multiple of the mentioned providers are configured then the first one wins  (as ordered as in the list above). However you can explicitly disable a certain provided using the following property: `spring-integration.leader.<provider>.enabled=false`. `provider` can be 'zookeeper' or 'hazelcast'
 
 ### Zookeeper based Leader-Election
 
