@@ -41,7 +41,7 @@ TODO
 # Usage
 
 ## Leader Aware Integration Endpoints 
-You can define that some of your integration endpoints become "leader-aware" by declaring their endpoint bean name in your spring configuration file.
+You can define that some of your integration endpoints become "leader-aware" by declaring their endpoint bean name in your spring configuration file. The configured Endpoints are then not going to "autostart" on startup instead they wait until the application has become the leader (`org.springframework.integration.leader.event.OnGrantedEvent`)  and if so the Endpoints are started. Visa-verca if the application's leadship has been revoked (`org.springframework.integration.leader.event.OnRevokedEvent`) the configured Endpoints are then gracefully stopped.
 
 Example:
 
@@ -69,7 +69,7 @@ public class FlowExampleConfig {
 }
 ```
 
-In your `application.[yml|property]` define the endpoint-bean-id as
+In your `application.[yml|property]` define the endpoint-bean-id in the property key: `spring-integration.leader-aware.endpoints`
 
 ```yml
 spring-integration:
