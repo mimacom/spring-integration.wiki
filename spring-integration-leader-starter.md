@@ -1,5 +1,8 @@
 # spring-integration-leader-starter
 
+# Table of Contents
+1. [Installation](#Installation)
+2. [Usage](#Usage)
 
 ## Installation
 
@@ -27,8 +30,10 @@ public class MyZookeeperConfiguration {
 ```
 
 ### Hazelcast
+TODO
 
 ### Lock-Registry
+TODO
 
 ## Usage
 
