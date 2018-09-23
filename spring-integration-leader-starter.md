@@ -79,3 +79,14 @@ spring-integration:
 
 In the above example if we'd start multipe instances of the application only one - the leader - executes the `sampleIntegrationFlow` since it's endpoint's poller `sample-polling-endpoint` has been started once it received the Leader `OnGrantedEvent`.
 
+## Health Endpoint
+A simple Health Indicator is created that show whether the current application instance is the leader. You can disable the health indicator like any actuator based health indicator in your `application.[yml|property]` using the key: `management.health.leader.enabled`
+
+```yml
+management:
+  health:
+    leader:
+      enabled: false
+```
+
+
