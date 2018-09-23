@@ -9,8 +9,14 @@ Add the following module as a dependency:
 </dependency>
 ```
 
-## Zookeeper based Leader-Election
-Use a spring-boot autoconfiguration aware module such as the following:
+## Leader Election Provides
+The `spring-integration-leader-starter` is only going to configure itself if one of the following "leader-providers" is available and configured
+* Zookeeper 
+* Hazelcast
+* Lock-Registry
+
+### Zookeeper based Leader-Election
+Provide a `CuratorFramework` bean by using a spring-boot auto-configuration aware module such as the following:
 
 ```xml
 <dependency>
@@ -18,7 +24,7 @@ Use a spring-boot autoconfiguration aware module such as the following:
   <artifactId>spring-cloud-zookeeper-core</artifactId>
 </dependency>
 ```
-... or manually define a bean that creates the `CuratorFramework`: 
+... or manually define the bean 
 
 ```java
 @Configuration
@@ -31,12 +37,44 @@ public class MyZookeeperConfiguration {
 
 }
 ```
+_(`CuratorFrameworkFactoryBean `is part of the `spring-integration-zookeeper` module)_
 
-## Hazelcast based Leader-Election
-TODO
+### Hazelcast based Leader-Election
+Provide a `HazelcastInstance` by defining it manually or let the `HazelcastAutoConfiguration` from the `spring-boot-autoconfigure` module define it for you.
 
-## Lock-Registry based Leader-Election
-TODO
+
+### Lock-Registry based Leader-Election
+Provide a `LockRegistryLeaderInitiator` 
+
+```java
+@Configuration
+class JdbcLockRegistryConfiguration {
+
+	private final DataSource dataSource;
+
+	JdbcLockRegistryConfiguration(DataSource dataSource) {
+		this.dataSource = dataSource;
+	}
+
+	@Bean
+	public DefaultLockRepository lockRepository() {
+		return new DefaultLockRepository(this.dataSource);
+	}
+
+	@Bean
+	public LockRegistry lockRegistry() {
+		return new JdbcLockRegistry(this.lockRepository());
+	}
+
+	@Bean
+	public LockRegistryLeaderInitiator leaderInitiator() {
+		LockRegistryLeaderInitiator lockRegistryLeaderInitiator = new LockRegistryLeaderInitiator(this.lockRegistry());
+		lockRegistryLeaderInitiator.start();
+		return lockRegistryLeaderInitiator;
+	}
+
+ }
+```
 
 # Usage
 
@@ -69,7 +107,7 @@ public class FlowExampleConfig {
 }
 ```
 
-In your `application.[yml|property]` define the endpoint-bean-id in the property key: `spring-integration.leader-aware.endpoints`
+In your `application.[yml|property]` define the endpoint-bean-id in the key: `spring-integration.leader-aware.endpoints`
 
 ```yml
 spring-integration:
