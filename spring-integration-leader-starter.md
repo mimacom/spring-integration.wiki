@@ -97,7 +97,7 @@ class JdbcLockRegistryConfiguration {
 # Usage
 
 ## Leader Aware Integration Endpoints 
-You can define that some of your integration endpoints become "leader-aware" by declaring their endpoint bean name in your spring configuration file. The configured Endpoints are then not going to "autostart" on startup instead they wait until the application has become the leader (`org.springframework.integration.leader.event.OnGrantedEvent`)  and if so the Endpoints are started. Visa-verca if the application's leadship has been revoked (`org.springframework.integration.leader.event.OnRevokedEvent`) the configured Endpoints are then gracefully stopped.
+You can define that some of your integration endpoints become "leader-aware" by declaring their endpoint role in your spring configuration file. The configured endpoints are then not going to "autostart" on startup instead they wait until the application has become the leader (`org.springframework.integration.leader.event.OnGrantedEvent`)  and if so the Endpoints are started. Visa-verca if the application's leadship has been revoked (`org.springframework.integration.leader.event.OnRevokedEvent`) the configured Endpoints are then gracefully stopped.
 
 Example:
 
@@ -113,7 +113,7 @@ public class FlowExampleConfig {
     IntegrationFlow sampleIntegrationFlow() {
         return IntegrationFlows
                 .from(() -> UUID.randomUUID().toString(), c -> c
-                        .id(POLLER_BEAN_NAME)
+                        .role("my-flow")
                         .poller(p -> p.fixedDelay(1000))
                         .autoStartup(true))
                 .handle((GenericHandler<String>) (payload, headers) -> {
@@ -130,7 +130,7 @@ In your `application.[yml|property]` define the endpoint-bean-id in the key: `sp
 ```yml
 spring-integration:
   leader-aware:
-    endpoints: sample-polling-endpoint
+    roles: my-flow
 ```
 
 In the above example if we'd start multipe instances of the application only one - the leader - executes the `sampleIntegrationFlow` since it's endpoint's poller `sample-polling-endpoint` has been started once it received the Leader `OnGrantedEvent`.
