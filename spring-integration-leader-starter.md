@@ -91,13 +91,6 @@ class JdbcLockRegistryConfiguration {
 		return new JdbcLockRegistry(this.lockRepository());
 	}
 
-	@Bean
-	public LockRegistryLeaderInitiator leaderInitiator() {
-		LockRegistryLeaderInitiator lockRegistryLeaderInitiator = new LockRegistryLeaderInitiator(this.lockRegistry());
-		lockRegistryLeaderInitiator.start();
-		return lockRegistryLeaderInitiator;
-	}
-
  }
 ```
 
