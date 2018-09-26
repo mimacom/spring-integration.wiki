@@ -101,30 +101,6 @@ You can define that some of your integration endpoints become "leader-aware" by 
 
 Example:
 
-```java
-@Configuration
-public class FlowExampleConfig {
-
-    private static final Logger LOGGER = LoggerFactory.getLogger(FlowExampleConfig.class);
-
-    private static final String POLLER_BEAN_NAME = "sample-polling-endpoint";
-
-    @Bean
-    IntegrationFlow sampleIntegrationFlow() {
-        return IntegrationFlows
-                .from(() -> UUID.randomUUID().toString(), c -> c
-                        .role("my-flow")
-                        .poller(p -> p.fixedDelay(1000))
-                        .autoStartup(true))
-                .handle((GenericHandler<String>) (payload, headers) -> {
-                    LOGGER.info("Handle Message: {}", payload);
-                    return null;
-                })
-                .get();
-    }
-}
-```
-
 In your `application.[yml|property]` define the endpoint-bean-id in the key: `spring-integration.leader-aware.endpoints`
 
 ```yml
@@ -133,7 +109,30 @@ spring-integration:
     roles: my-flow
 ```
 
-In the above example if we'd start multipe instances of the application only one - the leader - executes the `sampleIntegrationFlow` since it's endpoint's poller `sample-polling-endpoint` has been started once it received the Leader `OnGrantedEvent`.
+```java
+@Configuration
+public class FlowExampleConfig {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(FlowExampleConfig.class);
+
+    @Bean
+    IntegrationFlow sampleIntegrationFlow() {
+        return IntegrationFlows
+                .from(() -> UUID.randomUUID().toString(), c -> c
+                        .role("my-flow")
+                        .poller(p -> p.fixedDelay(1000))
+                        .autoStartup(false))
+                .handle((GenericHandler<String>) (payload, headers) -> {
+                    LOGGER.info("Handle Message: {}", payload);
+                    return null;
+                })
+                .get();
+    }
+}
+```
+> Hint: spring-integration-leader-start will automatically disable the endpoint's auto-start behaviour if that endpoint's role is configured as a leader-aware role
+
+In the above example if we'd start multiple instances of the application only one - the leader - executes the `sampleIntegrationFlow` once it received the Leader `OnGrantedEvent` (see `org.springframework.integration.support.SmartLifecycleRoleController`)
 
 ## Health Endpoint
 A simple Health Indicator is created that show whether the current application instance is the leader. You can disable the health indicator like any actuator based health indicator in your `application.[yml|property]` using the key: `management.health.leader.enabled`
