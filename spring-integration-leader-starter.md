@@ -51,8 +51,9 @@ public class MyZookeeperConfiguration {
 ```
 > `CuratorFrameworkFactoryBean `is part of the `spring-integration-zookeeper` module
 
-#### Zookeeper Leader specific configuration
+#### Zookeeper leader specific configuration
 
+The zookeeper.path property defined where the zookeeper leaders are going to store their information 
 
 ```yml
 spring-integration:
