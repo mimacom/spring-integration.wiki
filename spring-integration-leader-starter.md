@@ -148,6 +148,37 @@ public class FlowExampleConfig {
 
 In the above example if we'd start multiple instances of the application only one - the leader - executes the `sampleIntegrationFlow` once it received the Leader `OnGrantedEvent` (see `org.springframework.integration.support.SmartLifecycleRoleController`)
 
+## Programmatically check for Leadership
+spring-integration-leader-starter creates a `LeaderProvider `for every defined `spring-integration.leader.role`. In order to check manually whether a certain role has the leader-ship inject the LeaderProvider in your bean by using a qualifier
+
+Bean-Name: `<role>_leaderProvider`
+
+Example:
+
+```yml
+spring-integration:
+  leader:
+    roles: my-role
+```
+
+```java
+@Configuration
+public class SchedulerConfig {
+
+    @Autowired
+    @Qualifier("my-role_leaderProvider")
+    private LeaderProvider myRoleLeaderProvider;
+
+    @Scheduled(....)
+    void sampleScheduler() {
+       if (!this.myRoleLeaderProvider.getContext().isLeader()){
+           return;
+       } 
+       // do soemthing
+    }
+}
+```
+
 ## Health Endpoint
 A simple Health Indicator is created that show whether the current application instance is the leader. You can disable the health indicator like any actuator based health indicator in your `application.[yml|property]` using the key: `management.health.leader.enabled`
 
