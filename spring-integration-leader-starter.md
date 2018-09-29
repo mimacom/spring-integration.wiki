@@ -51,6 +51,19 @@ public class MyZookeeperConfiguration {
 ```
 > `CuratorFrameworkFactoryBean `is part of the `spring-integration-zookeeper` module
 
+#### Zookeeper Leader specific configuration
+
+
+```yml
+spring-integration:
+  leader:
+    zookeeper:
+      path: /custom/zookeeper/path 
+```
+> If no path has been defined spring-integration-leader-starter is going to build the path like this
+> * If `spring.application.name` has been defined: `/spring/leader/<spring.application.name>/`
+> * If no `spring.application.name` has been defined: `/spring/leader/default/`
+
 ### Hazelcast based Leader-Election
 
 Add the following dependency to your project:
