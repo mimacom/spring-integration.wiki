@@ -142,11 +142,36 @@ public class FlowExampleConfig {
                 })
                 .get();
     }
+
 }
 ```
 > Hint: spring-integration-leader-start will automatically disable the endpoint's auto-start behaviour if that endpoint's role is configured as a leader-aware role
 
 In the above example if we'd start multiple instances of the application only one - the leader - executes the `sampleIntegrationFlow` once it received the Leader `OnGrantedEvent` (see `org.springframework.integration.support.SmartLifecycleRoleController`)
+
+## Using LeaderAware annotation
+Decorate an method with the `LeaderAware` annotation to make sure it is only called if the associated role is currently the leader.
+
+Example:
+
+```yml
+spring-integration:
+  leader:
+    roles: my-role
+```
+
+```java
+@Configuration
+public class SchedulerConfig {
+
+    @Scheduled(....)
+    @LeaderAware("my-role")
+    void sampleScheduler() {
+       // do soemthing
+    }
+
+}
+
 
 ## Programmatically check for Leadership
 spring-integration-leader-starter creates a `LeaderProvider `for every defined `spring-integration.leader.role`. In order to check manually whether a certain role has the leader-ship inject the LeaderProvider in your bean by using a qualifier
@@ -176,6 +201,7 @@ public class SchedulerConfig {
        } 
        // do soemthing
     }
+
 }
 ```
 
