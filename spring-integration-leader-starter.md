@@ -191,7 +191,7 @@ spring-integration:
 public class SchedulerConfig {
 
     @Autowired
-    @Qualifier("my-role_leaderProvider")
+    @Qualifier("my-role_LeaderProvider")
     private LeaderProvider myRoleLeaderProvider;
 
     @Scheduled(....)
