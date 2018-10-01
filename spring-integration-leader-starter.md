@@ -167,11 +167,11 @@ public class SchedulerConfig {
     @Scheduled(....)
     @LeaderAware("my-role")
     void sampleScheduler() {
-       // do soemthing
+       // do something
     }
 
 }
-
+```
 
 ## Programmatically check for Leadership
 spring-integration-leader-starter creates a `LeaderProvider `for every defined `spring-integration.leader.role`. In order to check manually whether a certain role has the leader-ship inject the LeaderProvider in your bean by using a qualifier
@@ -199,7 +199,7 @@ public class SchedulerConfig {
        if (!this.myRoleLeaderProvider.getContext().isLeader()){
            return;
        } 
-       // do soemthing
+       // do something
     }
 
 }
